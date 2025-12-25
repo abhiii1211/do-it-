@@ -1,0 +1,10 @@
+import fs from "fs";
+
+export default function handler(req, res) {
+  const image = req.body.replace(/^data:image\/png;base64,/, "");
+  const filePath = `/tmp/photo_${Date.now()}.png`;
+
+  fs.writeFileSync(filePath, image, "base64");
+
+  res.status(200).send("Photo received");
+}
